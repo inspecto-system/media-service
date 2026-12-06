@@ -58,7 +58,7 @@ make check   # golangci-lint, сборка, тесты с -race и порого�
 ```bash
 export MSYS_NO_PATHCONV=1
 docker run --rm -v "$(pwd -W):/src" -v inspecto-gomod:/go/pkg/mod -w /src golangci/golangci-lint:v2.15.0 golangci-lint run ./...
-docker run --rm -v "$(pwd -W):/src" -v inspecto-gomod:/go/pkg/mod -v /var/run/docker.sock:/var/run/docker.sock -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal -e TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock -w /src golang:1.27.3 go test -race -cover ./...
+docker run --rm -v "$(pwd -W):/src" -v inspecto-gomod:/go/pkg/mod -v /var/run/docker.sock:/var/run/docker.sock -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal -e TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock -w /src golang:1.27.4 go test -race -cover ./...
 ```
 
 ## Запуск против dev-окружения
@@ -76,7 +76,7 @@ docker run --rm -p 127.0.0.1:8082:8082 -v "$(pwd -W):/src" -v inspecto-gomod:/go
   -e MEDIA_CORE_URL=http://host.docker.internal:8081 -e MEDIA_CORE_CLIENT_SECRET="$CORE_MEDIA_CLIENT_SECRET" \
   -e MEDIA_S3_ENDPOINT=http://host.docker.internal:8333 \
   -e MEDIA_S3_ACCESS_KEY="$S3_MEDIA_ACCESS_KEY" -e MEDIA_S3_SECRET_KEY="$S3_MEDIA_SECRET_KEY" \
-  golang:1.27.3 go run ./cmd/media-service
+  golang:1.27.4 go run ./cmd/media-service
 ```
 
 Проверка: `curl http://127.0.0.1:8082/health/ready` → `{"status":"UP"}`.
