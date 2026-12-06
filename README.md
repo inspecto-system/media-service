@@ -39,7 +39,7 @@
 | `MEDIA_S3_ACCESS_KEY` / `MEDIA_S3_SECRET_KEY` | — | S3-идентичность media-service |
 | `MEDIA_MAX_FILE_SIZE_BYTES` | `15728640` (15 МБ) | Предельный размер файла (`413`) |
 | `MEDIA_MAX_PIXELS` | `50000000` | Предельное число пикселей, проверяется до декодирования |
-| `MEDIA_MAX_PHOTOS_PER_OBSERVATION` | `10` | Публикуется в `/photos/limits`, соблюдается core при привязке |
+| `MEDIA_MAX_PHOTOS_PER_OBSERVATION` | `5` | От 1 до 5. Публикуется в `/photos/limits`, соблюдается core при привязке |
 | `MEDIA_IMAGE_WORKERS` | `2` | Одновременных декодирований (50 Мпикс ≈ 200 МБ памяти) |
 | `MEDIA_UNATTACHED_TTL` | `24h` | Через сколько удаляется неприкреплённое фото |
 

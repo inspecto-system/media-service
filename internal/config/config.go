@@ -110,7 +110,7 @@ func Load(getenv func(string) string) (Config, error) {
 		Photos: Photos{
 			MaxFileSizeBytes:        r.integer("MEDIA_MAX_FILE_SIZE_BYTES", 15<<20, 1<<10, 100<<20),
 			MaxPixels:               r.integer("MEDIA_MAX_PIXELS", 50_000_000, 1, 200_000_000),
-			MaxPhotosPerObservation: int(r.integer("MEDIA_MAX_PHOTOS_PER_OBSERVATION", 10, 1, 100)),
+			MaxPhotosPerObservation: int(r.integer("MEDIA_MAX_PHOTOS_PER_OBSERVATION", 5, 1, 5)),
 			Workers:                 int(r.integer("MEDIA_IMAGE_WORKERS", 2, 1, 64)),
 			UnattachedTTL:           r.duration("MEDIA_UNATTACHED_TTL", 24*time.Hour),
 		},
