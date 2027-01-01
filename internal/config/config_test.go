@@ -42,7 +42,7 @@ func TestLoadUsesDefaults(t *testing.T) {
 			Endpoint: "http://127.0.0.1:8333", Region: "us-east-1", Bucket: "photos", AccessKey: "media", SecretKey: "s3-secret",
 		},
 		Photos: Photos{
-			MaxFileSizeBytes: 15 << 20, MaxPixels: 50_000_000, MaxPhotosPerObservation: 10,
+			MaxFileSizeBytes: 15 << 20, MaxPixels: 50_000_000, MaxPhotosPerObservation: 5,
 			Workers: 2, UnattachedTTL: 24 * time.Hour,
 		},
 	}
@@ -85,6 +85,7 @@ func TestLoadRejectsInvalidValues(t *testing.T) {
 		"no client secret":     {"MEDIA_CORE_CLIENT_SECRET", "", "MEDIA_CORE_CLIENT_SECRET is required"},
 		"no s3 secret":         {"MEDIA_S3_SECRET_KEY", "", "MEDIA_S3_SECRET_KEY is required"},
 		"workers out of range": {"MEDIA_IMAGE_WORKERS", "0", "MEDIA_IMAGE_WORKERS"},
+		"too many photos":      {"MEDIA_MAX_PHOTOS_PER_OBSERVATION", "6", "MEDIA_MAX_PHOTOS_PER_OBSERVATION"},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
